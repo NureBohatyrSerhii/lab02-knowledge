@@ -1,0 +1,58 @@
+﻿from agent.loop import run_agent
+
+
+def scripted(decisions):
+    queue = iter(decisions)
+
+    def decide(goal, observations, step, max_steps):
+        return next(queue)
+
+    return decide
+
+
+def test_lookup_then_finish():
+    decide = scripted([
+        {
+            "action": "lookup_architecture_style",
+            "arguments": {"name": "layered"},
+            "decision_summary": "Потрібні факти про шарувату архітектуру.",
+        },
+        {
+            "action": "finish",
+            "arguments": {"answer": "Шарувата архітектура ділиться на горизонтальні шари."},
+            "decision_summary": "Даних достатньо.",
+        },
+    ])
+    state = run_agent("Опиши шарувату архітектуру", decide=decide)
+    assert state.stop_reason == "finish"
+    assert state.llm_calls == 2
+    assert state.actions_executed == 1
+    assert state.observations[0].startswith("layered:")
+
+
+def test_stops_at_max_steps():
+    def endless(goal, observations, step, max_steps):
+        return {"action": "lookup_architecture_style", "arguments": {"name": "microservices"}}
+
+    state = run_agent("Зациклитися", decide=endless, max_steps=3)
+    assert state.stop_reason == "max_steps"
+    assert state.step == 3
+
+
+def test_stops_at_max_llm_calls():
+    def endless(goal, observations, step, max_steps):
+        return {"action": "lookup_architecture_style", "arguments": {"name": "hexagonal"}}
+
+    state = run_agent("Бюджет LLM", decide=endless, max_steps=10, max_llm_calls=2)
+    assert state.stop_reason == "max_llm_calls"
+    assert state.llm_calls == 2
+
+
+def test_invalid_action_becomes_observation():
+    decide = scripted([
+        {"action": "rm_rf", "arguments": {}},
+        {"action": "finish", "arguments": {"answer": "ok"}},
+    ])
+    state = run_agent("Тест", decide=decide)
+    assert state.observations[0].startswith("ERROR: unknown action")
+    assert state.stop_reason == "finish"

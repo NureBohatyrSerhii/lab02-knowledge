@@ -1,0 +1,188 @@
+{
+  "k": 4,
+  "hit_at_k": 1.0,
+  "mrr": 0.958,
+  "out_of_scope_accepted": 0,
+  "max_distance": 0.35,
+  "rows": [
+    {
+      "query": "Як гарантувати, що клас має лише один екземпляр у програмі?",
+      "expected": [
+        "Породжувальні/Singleton.md"
+      ],
+      "top": [
+        "Породжувальні/Singleton.md",
+        "Породжувальні/Singleton.md",
+        "Породжувальні/Singleton.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.209
+    },
+    {
+      "query": "Як делегувати створення об'єктів підкласам?",
+      "expected": [
+        "Породжувальні/Factory Method.md"
+      ],
+      "top": [
+        "Породжувальні/Factory Method.md",
+        "Породжувальні/Factory Method.md",
+        "Породжувальні/Factory Method.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.268
+    },
+    {
+      "query": "Як створювати узгоджені сімейства пов'язаних об'єктів?",
+      "expected": [
+        "Породжувальні/Abstract Factory.md"
+      ],
+      "top": [
+        "Породжувальні/Abstract Factory.md",
+        "Породжувальні/Abstract Factory.md",
+        "Породжувальні/Abstract Factory.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.306
+    },
+    {
+      "query": "Як покроково конструювати складний об'єкт із багатьма параметрами?",
+      "expected": [
+        "Породжувальні/Builder.md"
+      ],
+      "top": [
+        "Породжувальні/Builder.md",
+        "Породжувальні/Builder.md",
+        "Породжувальні/Builder.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.213
+    },
+    {
+      "query": "Як подружити класи з несумісними інтерфейсами?",
+      "expected": [
+        "Структурні/Adapter.md"
+      ],
+      "top": [
+        "Породжувальні/Factory Method.md",
+        "Структурні/Adapter.md",
+        "Структурні/Adapter.md"
+      ],
+      "rank": 2,
+      "best_distance": 0.279
+    },
+    {
+      "query": "Як динамічно додавати нову поведінку об'єкту без наслідування?",
+      "expected": [
+        "Структурні/Decorator.md"
+      ],
+      "top": [
+        "Структурні/Decorator.md",
+        "Структурні/Decorator.md",
+        "Поведінкові/State.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.252
+    },
+    {
+      "query": "Як дати простий інтерфейс до складної підсистеми?",
+      "expected": [
+        "Структурні/Facade.md"
+      ],
+      "top": [
+        "Структурні/Facade.md",
+        "Структурні/Facade.md",
+        "Структурні/Facade.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.23
+    },
+    {
+      "query": "Як контролювати доступ або ліниво ініціалізувати інший об'єкт?",
+      "expected": [
+        "Структурні/Proxy.md"
+      ],
+      "top": [
+        "Структурні/Proxy.md",
+        "Структурні/Proxy.md",
+        "Породжувальні/Singleton.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.259
+    },
+    {
+      "query": "Як взаємозамінювати алгоритми під час виконання?",
+      "expected": [
+        "Поведінкові/Strategy.md"
+      ],
+      "top": [
+        "Поведінкові/Strategy.md",
+        "Поведінкові/Strategy.md",
+        "Поведінкові/Strategy.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.263
+    },
+    {
+      "query": "Коли Strategy кращий за State, а коли навпаки?",
+      "expected": [
+        "Поведінкові/Strategy.md",
+        "Поведінкові/State.md"
+      ],
+      "top": [
+        "Поведінкові/State.md",
+        "Поведінкові/State.md",
+        "Поведінкові/Strategy.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.23
+    },
+    {
+      "query": "Як автоматично сповіщати залежні об'єкти про зміну стану?",
+      "expected": [
+        "Поведінкові/Observer.md"
+      ],
+      "top": [
+        "Поведінкові/Observer.md",
+        "Поведінкові/Observer.md",
+        "Поведінкові/Observer.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.238
+    },
+    {
+      "query": "Чому небезпечно використовувати один знайомий патерн усюди?",
+      "expected": [
+        "Антипатерни/Golden Hammer.md"
+      ],
+      "top": [
+        "Антипатерни/Golden Hammer.md",
+        "Антипатерни/Golden Hammer.md",
+        "Антипатерни/Golden Hammer.md"
+      ],
+      "rank": 1,
+      "best_distance": 0.279
+    },
+    {
+      "query": "Який рецепт приготування піци Маргарита?",
+      "expected": [],
+      "top": [
+        "Поведінкові/Observer.md",
+        "Породжувальні/Factory Method.md",
+        "Антипатерни/Spaghetti Code.md"
+      ],
+      "rank": null,
+      "best_distance": 0.5
+    },
+    {
+      "query": "Як працює патерн Saga у мікросервісах?",
+      "expected": [],
+      "top": [
+        "Поведінкові/Command.md",
+        "Поведінкові/Strategy.md",
+        "Поведінкові/Observer.md"
+      ],
+      "rank": null,
+      "best_distance": 0.403
+    }
+  ]
+}
